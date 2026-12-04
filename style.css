@@ -211,49 +211,25 @@ h1 { font-size: clamp(2.3rem, 9vw, 3rem); line-height: 1.02; font-weight: 700; l
 
 .foot { color: #5f5a76; font-size: 0.72rem; margin-top: 22px; text-align: center; }
 
-/* ---------- live counter (bottom-right) ---------- */
+/* ---------- secret counter (bottom-right) ----------
+   Just a tiny, faint number. No label, no tooltip — only you know what it is. */
 .counter {
   position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: rgba(22, 20, 34, 0.8);
-  border: 1px solid var(--border);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  font-size: 0.8rem;
-  color: var(--muted);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  animation: pop 0.45s ease;
+  right: 8px;
+  bottom: 6px;
+  z-index: 1;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  line-height: 1;
+  color: #fff;
+  opacity: 0.12;
+  user-select: none;
+  pointer-events: none;
 }
 .counter[hidden] { display: none; }
-.counter strong {
-  color: var(--text);
-  font-family: "JetBrains Mono", monospace;
-  font-weight: 600;
-  display: inline-block;
-}
-.counter strong.bump { animation: bump 0.5s ease; }
-@keyframes bump { 40% { transform: scale(1.35); color: #ff7ab6; } }
-.counter .dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #7cf2a6;
-  box-shadow: 0 0 0 0 rgba(124, 242, 166, 0.6);
-  animation: live 2s infinite;
-}
-@keyframes live { 70% { box-shadow: 0 0 0 7px rgba(124, 242, 166, 0); } 100% { box-shadow: 0 0 0 0 rgba(124, 242, 166, 0); } }
-
-@media (max-width: 480px) {
-  body { padding-bottom: 72px; }
-  .counter { right: 12px; bottom: 12px; font-size: 0.75rem; }
-}
+.counter strong { font-weight: 400; }
+.counter .dot,
+.counter #counter-label { display: none; }
 
 /* ---------- confetti ---------- */
 .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 10; }

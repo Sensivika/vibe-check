@@ -138,11 +138,6 @@
      num.textContent = n.toLocaleString();
      document.getElementById("counter-label").textContent = n === 1 ? "vibe check" : "vibe checks";
      document.getElementById("counter").hidden = false;
-     if (shownCount !== null && n !== shownCount) {
-       num.classList.remove("bump");
-       void num.offsetWidth;
-       num.classList.add("bump");
-     }
      shownCount = n;
    }
    
