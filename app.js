@@ -106,18 +106,61 @@
    }
    
    async function saveHandle(handle) {
+     let fb;
      try {
-       const { db, collection, addDoc, serverTimestamp } = await loadFirebase();
-       await addDoc(collection(db, COLLECTION), { handle, createdAt: serverTimestamp() });
-       console.info("[vibe-check] Saved handle:", handle);
+       fb = await loadFirebase();
      } catch (err) {
-       // Never block the fun because of the database.
        console.warn("[vibe-check] Could not save handle:", err.message || err);
+       return;
+     }
+     const { db, collection, addDoc, serverTimestamp, doc, setDoc, increment } = fb;
+   
+     // Save the handle and bump the counter separately, so one failing never blocks the other.
+     await Promise.all([
+       addDoc(collection(db, COLLECTION), { handle, createdAt: serverTimestamp() })
+         .then(() => console.info("[vibe-check] Saved handle:", handle))
+         .catch((err) => console.warn("[vibe-check] Could not save handle:", err.message || err)),
+       setDoc(doc(db, STATS_PATH, STATS_ID), { count: increment(1) }, { merge: true })
+         .catch((err) => console.warn("[vibe-check] Could not update counter:", err.message || err)),
+     ]);
+   }
+   
+   /* ══════════════════════════════════════════════════════════
+      LIVE COUNTER (bottom-right corner)
+      Reads one document: stats/global → { count: <number> }
+      ══════════════════════════════════════════════════════════ */
+   const STATS_PATH = "stats";
+   const STATS_ID = "global";
+   let shownCount = null;
+   
+   function renderCount(n) {
+     const num = document.getElementById("counter-num");
+     num.textContent = n.toLocaleString();
+     document.getElementById("counter-label").textContent = n === 1 ? "vibe check" : "vibe checks";
+     document.getElementById("counter").hidden = false;
+     if (shownCount !== null && n !== shownCount) {
+       num.classList.remove("bump");
+       void num.offsetWidth;
+       num.classList.add("bump");
+     }
+     shownCount = n;
+   }
+   
+   async function startCounter() {
+     try {
+       const { db, doc, onSnapshot } = await loadFirebase();
+       onSnapshot(
+         doc(db, STATS_PATH, STATS_ID),
+         (snap) => renderCount((snap.exists() && Number(snap.data().count)) || 0),
+         (err) => console.warn("[vibe-check] Counter unavailable:", err.message || err)
+       );
+     } catch (_) {
+       /* Firebase not set up → counter stays hidden */
      }
    }
    
-   // Start loading Firebase in the background right away.
-   loadFirebase().catch(() => {});
+   // Start loading Firebase in the background right away, and show the live counter.
+   startCounter();
    
    /* ══════════════════════════════════════════════════════════
       HELPERS
