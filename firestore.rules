@@ -1,0 +1,25 @@
+rules_version = '2';
+
+// Paste this into: Firebase Console → Firestore Database → Rules → Publish
+//
+// Visitors can ONLY add a new document with a valid handle + server timestamp.
+// Nobody can read, edit, or delete anything from the website.
+// (You can still see everything yourself in the Firebase Console.)
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /vibe_checks/{docId} {
+      allow create: if request.resource.data.keys().hasOnly(['handle', 'createdAt'])
+                    && request.resource.data.handle is string
+                    && request.resource.data.handle.matches('^[a-z0-9._]{1,30}$')
+                    && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if false;
+    }
+
+    // Lock down everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

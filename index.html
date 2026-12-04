@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vibe Check — Profile Vibe Analyzer</title>
+  <meta name="description" content="Highly advanced, extremely scientific profile vibe analysis. Drop your handle, get your vibe." />
+  <meta property="og:title" content="Vibe Check ✨" />
+  <meta property="og:description" content="I just got my profile vibe-checked by AI. Your turn." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </div>
+
+  <main class="card">
+    <!-- ============ SCREEN 1: INPUT ============ -->
+    <section id="screen-input" class="screen active">
+      <div class="badge">AI-POWERED* ✨</div>
+      <h1>Profile<br /><span class="grad">Vibe Check</span></h1>
+      <p class="sub">Our ultra-advanced neural vibe engine scans your entire profile and tells you the truth. No filter.</p>
+
+      <form id="vibe-form" autocomplete="off" novalidate>
+        <label for="handle" class="sr-only">Your handle</label>
+        <div class="input-wrap">
+          <span class="at">@</span>
+          <input id="handle" name="handle" type="text" inputmode="text" placeholder="your.handle" maxlength="60" spellcheck="false" autocapitalize="off" required />
+        </div>
+        <p id="error" class="error" role="alert"></p>
+        <button type="submit" id="vibe-btn" class="btn">
+          <span>Vibe Check</span> <span class="btn-emoji">🔮</span>
+        </button>
+      </form>
+
+      <p class="fineprint">*AI stands for "Absolutely Imaginary".</p>
+    </section>
+
+    <!-- ============ SCREEN 2: LOADER ============ -->
+    <section id="screen-loading" class="screen" aria-live="polite">
+      <p class="scanning">Analyzing <strong id="loading-handle">@you</strong></p>
+
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#feda75" />
+              <stop offset="35%" stop-color="#fa7e1e" />
+              <stop offset="65%" stop-color="#d62976" />
+              <stop offset="100%" stop-color="#4f5bd5" />
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="60" cy="60" r="52" />
+          <circle id="ring-fg" class="ring-fg" cx="60" cy="60" r="52" />
+        </svg>
+        <div class="pct"><span id="pct">0</span><small>%</small></div>
+      </div>
+
+      <div class="bar"><div id="bar-fill" class="bar-fill"></div></div>
+
+      <p id="status" class="status">Warming up the vibe engine…</p>
+
+      <ul id="checks" class="checks"></ul>
+    </section>
+
+    <!-- ============ SCREEN 3: RESULT ============ -->
+    <section id="screen-result" class="screen">
+      <div class="badge">ANALYSIS COMPLETE ✅</div>
+      <p class="result-for">Results for <strong id="result-handle">@you</strong></p>
+      <div id="result-emoji" class="result-emoji">👍</div>
+      <h2 id="result-text" class="result-text">Your profile is good.</h2>
+      <p id="result-sub" class="result-sub">Our scientists are as surprised as you are.</p>
+
+      <div class="actions">
+        <button id="share-btn" class="btn btn-ghost">Share result 📤</button>
+        <button id="again-btn" class="btn">Check another 🔁</button>
+      </div>
+      <p id="share-msg" class="share-msg"></p>
+    </section>
+  </main>
+
+  <footer class="foot">Made with questionable science · Not affiliated with any social network</footer>
+
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
