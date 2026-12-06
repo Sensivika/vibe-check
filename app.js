@@ -184,6 +184,10 @@
               and placeholders. Edit the lists below to tune it.
       ───────────────────────────────────────────────────────── */
    
+   // Protected handles: nobody can vibe-check these. Write them without dots/underscores,
+   // so "jesse_peachman", "jesse.peachman" and "jessepeachman" are all blocked.
+   const PROTECTED_HANDLES = new Set(["jessepeachman"]);
+   
    // Exact handles (ignoring trailing numbers/dots/underscores) that are obviously fake.
    const FAKE_HANDLES = new Set([
      "test", "testing", "tester", "asdf", "qwerty", "abc", "abcd", "abcde", "abcdef", "xyz",
@@ -218,6 +222,11 @@
      if (h.length > 30) return "Handles max out at 30 characters.";
      if (!/^[a-z0-9._]+$/.test(h)) return "Only letters, numbers, periods and underscores.";
      if (h.startsWith(".") || h.endsWith(".") || h.includes("..")) return "That doesn't look like a real handle 🤔";
+   
+     // ---- Protected handles ----
+     if (PROTECTED_HANDLES.has(h.replace(/[._]/g, ""))) {
+       return "Access denied 🛡️ This profile is too powerful to be vibe-checked.";
+     }
    
      // ---- Step 2: nonsense filter ----
      const letters = h.replace(/[^a-z]/g, "");
